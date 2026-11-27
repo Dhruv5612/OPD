@@ -61,20 +61,23 @@ export class ConsultationFormComponent implements OnInit {
     this.selectedAppointment = this.todayAppointments.find(a => a.id === id) || null;
     this.consultationForm.appointmentId = id;
 
-    // Check if a consultation already exists for this appointment
+    // Check if a consultation already exists for this appointment (204 returns null)
     this.apiService.getConsultationByAppointment(id).subscribe({
       next: (consultation) => {
-        this.currentConsultation = consultation;
-        this.consultationForm.bloodPressure = consultation.bloodPressure || '';
-        this.consultationForm.temperature = consultation.temperature || '';
-        this.consultationForm.notes = consultation.notes || '';
+        if (consultation) {
+          this.currentConsultation = consultation;
+          this.consultationForm.bloodPressure = consultation.bloodPressure || '';
+          this.consultationForm.temperature = consultation.temperature || '';
+          this.consultationForm.notes = consultation.notes || '';
+        } else {
+          this.currentConsultation = null;
+          this.consultationForm.bloodPressure = '';
+          this.consultationForm.temperature = '';
+          this.consultationForm.notes = '';
+        }
       },
       error: () => {
-        // No existing consultation — start fresh
-        this.currentConsultation = null;
-        this.consultationForm.bloodPressure = '';
-        this.consultationForm.temperature = '';
-        this.consultationForm.notes = '';
+        this.errorMessage = 'Failed to check existing consultation';
       }
     });
   }

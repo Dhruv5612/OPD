@@ -1,11 +1,13 @@
 import { Routes } from '@angular/router';
-import { PatientListComponent } from './patients/patient-list.component';
-import { AppointmentListComponent } from './appointments/appointment-list.component';
+import { LoginComponent } from './login/login.component';
+import { PatientDashboardComponent } from './patient-dashboard/patient-dashboard.component';
 import { ConsultationFormComponent } from './consultations/consultation-form.component';
+import { roleGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/patients', pathMatch: 'full' },
-  { path: 'patients', component: PatientListComponent },
-  { path: 'appointments', component: AppointmentListComponent },
-  { path: 'consultations', component: ConsultationFormComponent }
+  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: 'login', component: LoginComponent },
+  { path: 'patient-dashboard', component: PatientDashboardComponent, canActivate: [roleGuard('PATIENT')] },
+  { path: 'doctor-dashboard', component: ConsultationFormComponent, canActivate: [roleGuard('DOCTOR')] },
+  { path: '**', redirectTo: '/login' }
 ];

@@ -40,3 +40,23 @@ export interface ConsultationRequest {
   temperature: string;
   notes: string;
 }
+
+export interface LoginRequest {
+  email: string;
+  password: string;
+  role?: 'PATIENT' | 'DOCTOR';
+}
+
+export interface AuthUser {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+}
+
+export interface GeneratedCredentials {
+  name: string;
+  email: string;
+  password: string;
+  role: string;
+}

@@ -15,4 +15,4 @@ if exist %WRAPPER_JAR% (
 )
 
 :runMaven
-java -jar %WRAPPER_JAR% %*
+java -Dmaven.multiModuleProjectDirectory="%~dp0." -cp %WRAPPER_JAR% org.apache.maven.wrapper.MavenWrapperMain %*

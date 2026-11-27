@@ -6,7 +6,10 @@ import {
   Appointment,
   AppointmentRequest,
   Consultation,
-  ConsultationRequest
+  ConsultationRequest,
+  LoginRequest,
+  AuthUser,
+  GeneratedCredentials
 } from '../models/models';
 
 @Injectable({
@@ -16,7 +19,7 @@ export class ApiService {
 
   private readonly baseUrl = 'http://localhost:8080/api';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   // ── Patient APIs ──────────────────────────────────
 
@@ -70,7 +73,19 @@ export class ApiService {
     return this.http.get<Consultation[]>(`${this.baseUrl}/consultations/patient/${patientId}`);
   }
 
-  getConsultationByAppointment(appointmentId: number): Observable<Consultation> {
-    return this.http.get<Consultation>(`${this.baseUrl}/consultations/appointment/${appointmentId}`);
+  getConsultationByAppointment(appointmentId: number): Observable<Consultation | null> {
+    return this.http.get<Consultation | null>(`${this.baseUrl}/consultations/appointment/${appointmentId}`);
+  }
+
+  // ── Auth APIs ─────────────────────────────────────
+
+  login(request: LoginRequest): Observable<AuthUser> {
+    return this.http.post<AuthUser>(`${this.baseUrl}/auth/login`, request);
+  }
+
+  generateCredentials(role: 'PATIENT' | 'DOCTOR'): Observable<GeneratedCredentials> {
+    return this.http.post<GeneratedCredentials>(`${this.baseUrl}/auth/generate`, {}, {
+      params: { role }
+    });
   }
 }

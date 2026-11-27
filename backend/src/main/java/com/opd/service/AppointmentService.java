@@ -23,8 +23,12 @@ public class AppointmentService {
     }
 
     public Appointment bookAppointment(AppointmentRequest request) {
-        Patient patient = patientRepository.findById(request.getPatientId())
-                .orElseThrow(() -> new RuntimeException("Patient not found with ID: " + request.getPatientId()));
+        Long patientId = request.getPatientId();
+        if (patientId == null) {
+            throw new IllegalArgumentException("Patient ID is required");
+        }
+        Patient patient = patientRepository.findById(patientId)
+                .orElseThrow(() -> new RuntimeException("Patient not found with ID: " + patientId));
 
         Appointment appointment = new Appointment();
         appointment.setPatient(patient);
@@ -49,6 +53,9 @@ public class AppointmentService {
     }
 
     public Optional<Appointment> getAppointmentById(Long id) {
+        if (id == null) {
+            return Optional.empty();
+        }
         return appointmentRepository.findById(id);
     }
 }

@@ -1,0 +1,84 @@
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white text-center py-3">
+        <h4 class="mb-0"><i class="fas fa-hospital-alt me-2"></i>OPD Portal Login</h4>
+      </div>
+      <div class="card-body p-4">
+
+        <!-- Role Selector Tabs -->
+        <div class="btn-group w-100 mb-4" role="group">
+          <button type="button" class="btn"
+                  [ngClass]="selectedRole === 'PATIENT' ? 'btn-primary' : 'btn-outline-primary'"
+                  (click)="selectRole('PATIENT')">
+            <i class="fas fa-user me-1"></i>Patient & Appointments
+          </button>
+          <button type="button" class="btn"
+                  [ngClass]="selectedRole === 'DOCTOR' ? 'btn-primary' : 'btn-outline-primary'"
+                  (click)="selectRole('DOCTOR')">
+            <i class="fas fa-user-md me-1"></i>Doctor Consultation
+          </button>
+        </div>
+
+        @if (errorMessage) {
+          <div class="alert alert-danger py-2">
+            <i class="fas fa-exclamation-circle me-2"></i>{{ errorMessage }}
+          </div>
+        }
+
+        @if (generated) {
+          <div class="alert alert-success py-2 small">
+            <strong><i class="fas fa-key me-1"></i>Generated {{ generated.role }} Credentials:</strong><br>
+            Email: <code>{{ generated.email }}</code><br>
+            Password: <code>{{ generated.password }}</code>
+          </div>
+        }
+
+        <form (ngSubmit)="login()">
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-envelope text-muted"></i></span>
+              <input type="email" class="form-control" [(ngModel)]="credentials.email"
+                     name="email"
+                     [placeholder]="selectedRole === 'DOCTOR' ? 'doctor@opd.com' : 'patient@opd.com'"
+                     required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-lock text-muted"></i></span>
+              <input type="password" class="form-control" [(ngModel)]="credentials.password"
+                     name="password" placeholder="Enter password" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mb-3" [disabled]="loading">
+            <i class="fas fa-sign-in-alt me-2"></i>
+            {{ loading ? 'Signing in...' : ('Sign In as ' + (selectedRole === 'DOCTOR' ? 'Doctor' : 'Patient')) }}
+          </button>
+        </form>
+
+        <hr>
+
+        <div class="d-grid gap-2">
+          <button type="button" class="btn btn-outline-primary btn-sm" (click)="generateDemoCredentials()">
+            <i class="fas fa-magic me-1"></i>
+            Generate {{ selectedRole === 'DOCTOR' ? 'Doctor' : 'Patient' }} Email & Password
+          </button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" (click)="fillDefaultDemo()">
+            <i class="fas fa-key me-1"></i>
+            @if (selectedRole === 'DOCTOR') {
+              Use Default Doctor (doctor&#64;opd.com / opd123)
+            } @else {
+              Use Default Patient (patient&#64;opd.com / patient123)
+            }
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

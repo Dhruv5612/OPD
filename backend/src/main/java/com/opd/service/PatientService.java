@@ -16,6 +16,9 @@ public class PatientService {
     }
 
     public Patient registerPatient(Patient patient) {
+        if (patient == null) {
+            throw new IllegalArgumentException("Patient is required");
+        }
         return patientRepository.save(patient);
     }
 
@@ -24,6 +27,9 @@ public class PatientService {
     }
 
     public Optional<Patient> getPatientById(Long id) {
+        if (id == null) {
+            return Optional.empty();
+        }
         return patientRepository.findById(id);
     }
 

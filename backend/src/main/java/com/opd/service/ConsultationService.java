@@ -23,11 +23,15 @@ public class ConsultationService {
     }
 
     public Consultation saveConsultation(ConsultationRequest request) {
-        Appointment appointment = appointmentRepository.findById(request.getAppointmentId())
-                .orElseThrow(() -> new RuntimeException("Appointment not found with ID: " + request.getAppointmentId()));
+        Long appointmentId = request.getAppointmentId();
+        if (appointmentId == null) {
+            throw new IllegalArgumentException("Appointment ID is required");
+        }
+        Appointment appointment = appointmentRepository.findById(appointmentId)
+                .orElseThrow(() -> new RuntimeException("Appointment not found with ID: " + appointmentId));
 
         // Update existing or create new consultation
-        Optional<Consultation> existing = consultationRepository.findByAppointmentId(request.getAppointmentId());
+        Optional<Consultation> existing = consultationRepository.findByAppointmentId(appointmentId);
         Consultation consultation = existing.orElse(new Consultation());
 
         consultation.setAppointment(appointment);
@@ -39,6 +43,9 @@ public class ConsultationService {
     }
 
     public Consultation markComplete(Long consultationId) {
+        if (consultationId == null) {
+            throw new IllegalArgumentException("Consultation ID is required");
+        }
         Consultation consultation = consultationRepository.findById(consultationId)
                 .orElseThrow(() -> new RuntimeException("Consultation not found with ID: " + consultationId));
 

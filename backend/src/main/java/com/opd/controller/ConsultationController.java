@@ -9,7 +9,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/consultations")
-@CrossOrigin(origins = "*")
 public class ConsultationController {
 
     private final ConsultationService consultationService;
@@ -36,11 +35,11 @@ public class ConsultationController {
         return ResponseEntity.ok(consultationService.getCompletedConsultationsByPatient(patientId));
     }
 
-    /** GET /api/consultations/appointment/{appointmentId} — Get consultation by appointment */
+    /** GET /api/consultations/appointment/{appointmentId} — Get consultation by appointment (204 if none yet) */
     @GetMapping("/appointment/{appointmentId}")
     public ResponseEntity<Consultation> getByAppointment(@PathVariable Long appointmentId) {
         return consultationService.getConsultationByAppointment(appointmentId)
                 .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+                .orElseGet(() -> ResponseEntity.noContent().build());
     }
 }
