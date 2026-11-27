@@ -1,0 +1,149 @@
+<div class="row">
+  <div class="col-12">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0"><i class="fas fa-calendar-check me-2 text-gradient"></i>Appointment Management</h3>
+      <button class="btn btn-primary" (click)="toggleForm()">
+        <i class="fas" [ngClass]="showForm ? 'fa-times' : 'fa-calendar-plus'"></i>
+        {{ showForm ? ' Cancel' : ' Book Appointment' }}
+      </button>
+    </div>
+
+    <!-- Messages -->
+    @if (successMessage) {
+      <div class="alert alert-success alert-dismissible fade show">
+        <i class="fas fa-check-circle me-2"></i>{{ successMessage }}
+        <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+      </div>
+    }
+    @if (errorMessage) {
+      <div class="alert alert-danger alert-dismissible fade show">
+        <i class="fas fa-exclamation-circle me-2"></i>{{ errorMessage }}
+        <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+      </div>
+    }
+
+    <!-- Booking Form -->
+    @if (showForm) {
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <i class="fas fa-calendar-plus me-2"></i>Book New Appointment
+        </div>
+        <div class="card-body">
+          @if (patients.length === 0) {
+            <div class="alert alert-warning">
+              <i class="fas fa-exclamation-triangle me-2"></i>
+              No patients registered yet. Please <a routerLink="/patients" class="alert-link">register a patient</a> first.
+            </div>
+          }
+          <form (ngSubmit)="bookAppointment()">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Patient <span class="text-danger">*</span></label>
+                <select class="form-select" [(ngModel)]="newAppointment.patientId" name="patientId" required>
+                  <option [ngValue]="0" disabled>-- Select a patient --</option>
+                  @for (p of patients; track p.id) {
+                    <option [ngValue]="p.id">{{ p.name }} ({{ p.phoneNumber }})</option>
+                  }
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Doctor <span class="text-danger">*</span></label>
+                <select class="form-select" [(ngModel)]="newAppointment.doctorName" name="doctorName" required>
+                  <option value="" disabled>-- Select a doctor --</option>
+                  @for (doc of doctors; track doc) {
+                    <option [value]="doc">{{ doc }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Date <span class="text-danger">*</span></label>
+                <input type="date" class="form-control" [(ngModel)]="newAppointment.appointmentDate"
+                       name="appointmentDate" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Time <span class="text-danger">*</span></label>
+                <input type="time" class="form-control" [(ngModel)]="newAppointment.appointmentTime"
+                       name="appointmentTime" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" [disabled]="patients.length === 0">
+              <i class="fas fa-check me-2"></i>Book Appointment
+            </button>
+          </form>
+        </div>
+      </div>
+    }
+
+    <!-- View Toggle -->
+    <div class="btn-group mb-3" role="group">
+      <button class="btn" [ngClass]="viewMode === 'today' ? 'btn-primary' : 'btn-outline-primary'"
+              (click)="loadTodayAppointments()">
+        <i class="fas fa-calendar-day me-1"></i>Today's
+      </button>
+      <button class="btn" [ngClass]="viewMode === 'all' ? 'btn-primary' : 'btn-outline-primary'"
+              (click)="loadAllAppointments()">
+        <i class="fas fa-calendar me-1"></i>All
+      </button>
+    </div>
+
+    <!-- Appointment Table -->
+    <div class="card">
+      <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <span>
+          <i class="fas fa-list me-2"></i>
+          {{ viewMode === 'today' ? "Today's" : 'All' }} Appointments
+        </span>
+        <span class="badge bg-primary">{{ appointments.length }}</span>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th style="width: 60px;">ID</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (apt of appointments; track apt.id) {
+                <tr>
+                  <td><span class="badge bg-secondary">{{ apt.id }}</span></td>
+                  <td>
+                    <strong>{{ apt.patient.name }}</strong>
+                    <br><small class="text-muted">{{ apt.patient.phoneNumber }}</small>
+                  </td>
+                  <td><i class="fas fa-user-md text-primary me-1"></i>{{ apt.doctorName }}</td>
+                  <td>{{ apt.appointmentDate }}</td>
+                  <td>{{ apt.appointmentTime }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="getStatusBadgeClass(apt.status)">
+                      <i class="fas me-1" [ngClass]="getStatusIcon(apt.status)"></i>
+                      {{ apt.status }}
+                    </span>
+                  </td>
+                </tr>
+              }
+              @if (appointments.length === 0) {
+                <tr>
+                  <td colspan="6" class="text-center text-muted py-5">
+                    <i class="fas fa-calendar-xmark fa-3x mb-3 d-block opacity-50"></i>
+                    No appointments found for {{ viewMode === 'today' ? 'today' : 'any date' }}.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

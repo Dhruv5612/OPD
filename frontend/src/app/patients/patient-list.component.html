@@ -1,0 +1,137 @@
+<div class="row">
+  <div class="col-12">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0"><i class="fas fa-users me-2 text-gradient"></i>Patient Management</h3>
+      <button class="btn btn-primary" (click)="toggleForm()">
+        <i class="fas" [ngClass]="showForm ? 'fa-times' : 'fa-user-plus'"></i>
+        {{ showForm ? ' Cancel' : ' Register Patient' }}
+      </button>
+    </div>
+
+    <!-- Success Alert -->
+    @if (successMessage) {
+      <div class="alert alert-success alert-dismissible fade show">
+        <i class="fas fa-check-circle me-2"></i>{{ successMessage }}
+        <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+      </div>
+    }
+
+    <!-- Error Alert -->
+    @if (errorMessage) {
+      <div class="alert alert-danger alert-dismissible fade show">
+        <i class="fas fa-exclamation-circle me-2"></i>{{ errorMessage }}
+        <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+      </div>
+    }
+
+    <!-- Registration Form -->
+    @if (showForm) {
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <i class="fas fa-user-plus me-2"></i>New Patient Registration
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="registerPatient()">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" [(ngModel)]="newPatient.name"
+                       name="name" placeholder="Enter patient's full name" required>
+              </div>
+              <div class="col-md-3 mb-3">
+                <label class="form-label">Gender <span class="text-danger">*</span></label>
+                <select class="form-select" [(ngModel)]="newPatient.gender" name="gender">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="col-md-3 mb-3">
+                <label class="form-label">Age <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" [(ngModel)]="newPatient.age"
+                       name="age" min="0" max="150" placeholder="Age" required>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Phone Number <span class="text-danger">*</span></label>
+                <input type="tel" class="form-control" [(ngModel)]="newPatient.phoneNumber"
+                       name="phoneNumber" placeholder="Enter phone number" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save me-2"></i>Register Patient
+            </button>
+          </form>
+        </div>
+      </div>
+    }
+
+    <!-- Search Bar -->
+    <div class="card mb-4">
+      <div class="card-body py-3">
+        <div class="input-group">
+          <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+          <input type="text" class="form-control" [(ngModel)]="searchKeyword"
+                 placeholder="Search by name or phone number..."
+                 (keyup.enter)="searchPatients()">
+          <button class="btn btn-outline-primary" (click)="searchPatients()">Search</button>
+          <button class="btn btn-outline-secondary" (click)="searchKeyword = ''; loadPatients()">
+            <i class="fas fa-redo"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Patient Table -->
+    <div class="card">
+      <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-list me-2"></i>Patient List</span>
+        <span class="badge bg-primary">{{ patients.length }} records</span>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th style="width: 60px;">ID</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Age</th>
+                <th>Phone</th>
+                <th>Registered</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (patient of patients; track patient.id) {
+                <tr>
+                  <td><span class="badge bg-secondary">{{ patient.id }}</span></td>
+                  <td><strong>{{ patient.name }}</strong></td>
+                  <td>
+                    <i class="fas" [ngClass]="patient.gender === 'Male' ? 'fa-mars text-primary' :
+                      patient.gender === 'Female' ? 'fa-venus text-danger' : 'fa-genderless text-secondary'"></i>
+                    {{ patient.gender }}
+                  </td>
+                  <td>{{ patient.age }} yrs</td>
+                  <td><i class="fas fa-phone text-muted me-1"></i>{{ patient.phoneNumber }}</td>
+                  <td>{{ patient.createdAt | date:'medium' }}</td>
+                </tr>
+              }
+              @if (patients.length === 0) {
+                <tr>
+                  <td colspan="6" class="text-center text-muted py-5">
+                    <i class="fas fa-inbox fa-3x mb-3 d-block opacity-50"></i>
+                    No patients found. Click "Register Patient" to add one.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

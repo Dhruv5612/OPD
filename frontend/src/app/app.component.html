@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg navbar-dark mb-0">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">
+      <i class="fas fa-hospital-alt me-2"></i>OPD Module
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/patients" routerLinkActive="active">
+            <i class="fas fa-users me-1"></i>Patients
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/appointments" routerLinkActive="active">
+            <i class="fas fa-calendar-check me-1"></i>Appointments
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/consultations" routerLinkActive="active">
+            <i class="fas fa-stethoscope me-1"></i>Consultations
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4 mb-5">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- Footer -->
+<footer class="text-center text-muted py-3" style="font-size: 0.85rem;">
+  <i class="fas fa-heartbeat text-danger me-1"></i> OPD Module — Demo Project
+</footer>
